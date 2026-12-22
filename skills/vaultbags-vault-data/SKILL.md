@@ -23,6 +23,7 @@ Match the intent, go straight to the path. Detail for each lives in the section 
 - Which certified RWAs exist on Solana? -> `GET /api/agent/rwas` (and `/api/agent/rwa?query=` for one)
 - Is this the real token, and can its issuer freeze or take it? -> `GET /api/agent/xray?query=<mint>`
 - Is the stock market open, and what has the S&P 500 on Solana done since it closed? -> `GET /api/agent/after-hours`
+- What has the vault's agent done today, and what did it buy this week? -> `GET /api/agent/agent-diary`
 - Ask a free-form question -> `POST /api/agent/ask` (Ask the analyst)
 - Prove a paid call happened -> the `X-X402-Receipt` header, checked against `GET /.well-known/jwks.json` (Paid data products)
 - Act for a holder with a burner, no keys -> Act for a holder, without ever touching their keys
@@ -53,7 +54,8 @@ Prefer the REST mirror (plain GET, JSON back). The same tools are also served ov
 | `/api/agent/rwas?category=&issuer=` | The certified registry of openly transferable tokenized RWAs on Solana (gold, US Treasuries, US equities/ETFs), every mint verified against the issuer's own domain. Filters optional: `category` (gold, treasury, equity-index, equity), `issuer` (backed, ondo, oro). |
 | `/api/agent/rwa?query=HOODx` | One certified RWA resolved by symbol or exact mint: verified identity, a live market read, and for tokenized equities the underlying's oracle price plus the token's premium/discount (`premiumPct`). Use it to avoid impersonator mints. |
 | `/api/agent/xray?query=<mint>` | Any Solana token, by mint: whether it is the address its issuer publishes or only shares its ticker, and what its own account lets the issuer do to holders (move or burn, freeze, pause, run code on transfers, charge a fee, create more), plus price, pool depth and the premium of a tokenized stock. Facts from the chain, never a safety verdict. |
-| `/api/agent/after-hours` | The S&P 500 on Solana (SPYx) while the New York Stock Exchange is closed: whether it is open now and when that changes, the token's move since the last close, and the record since March 2026 of how much of its path happened with New York closed and with it open. Describes the past, predicts nothing. |
+| `/api/agent/after-hours` | The S&P 500 on Solana (SPYx) while the New York Stock Exchange is closed: whether it is open now and when that changes, the token's move since the last close, and the record since March 2026 of how much of its path happened with New York closed and with it open. Also every dividend reinvested into SPYx and how many SPY shares one SPYx stands for now. Describes the past, predicts nothing. |
+| `/api/agent/agent-diary` | What the agent did each day of the last week: the mix it chose and sealed, what it bought and delivered to holders, claims sealed, liquidity added, its rounds. One sentence per act, with the Solana transaction behind it, and the last 30 days in four figures. |
 | `/api/agent/protocol-meter` | The Meter: the protocol's consolidated live numbers (treasury value, lifetime throughput, decision receipts, agent earnings, locked supply), each section with its verification URL. |
 | `/api/agent/autonomy` | The vault agent's Autonomy Score and the verifiable facts behind it. |
 | `/api/agent/autonomy-spec` | The Autonomy Score's own rules: dimensions, weights, formulas, input sources and how verifiable each one is. Versioned. |
