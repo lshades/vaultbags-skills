@@ -8,7 +8,7 @@
     {
       "name": "vaultbags",
       "source": "./",
-      "description": "The VaultBags MCP server and its vault-data skill: today's allocation and its on-chain receipt, the treasury, proofs of reserves and payouts, the certified RWA registry and, once you sign in with your wallet, your own vault."
+      "description": "The VaultBags MCP server, its vault-data skill and five commands: today's mix and why, what is new, check a record against Solana, X-ray a token and, once you sign in with your wallet, your own vault."
     }
   ]
 }
